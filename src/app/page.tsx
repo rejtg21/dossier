@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { Eyebrow } from "@/components/eyebrow";
+import { projectAnchor } from "@/components/project-card";
 import { Pill } from "@/components/pill";
 import {
   bioParagraphs,
@@ -6,7 +8,9 @@ import {
   industries,
   name,
   roleLine,
+  teamPitch,
 } from "@/data/profile";
+import { projects } from "@/data/projects";
 import { siteDescription, siteTitle } from "@/data/site";
 import { pageMetadata, personJsonLd } from "@/lib/seo";
 
@@ -19,6 +23,9 @@ export const metadata = pageMetadata({
   path: "/",
   absoluteTitle: true,
 });
+
+// The first few case studies stand in for the whole list on the home page.
+const featuredProjects = projects.slice(0, 6);
 
 export default function HomePage() {
   return (
@@ -73,6 +80,59 @@ export default function HomePage() {
             <Pill key={country}>{country}</Pill>
           ))}
         </div>
+      </div>
+
+      <div className="mt-16 lg:mt-[72px]">
+        <div className="mb-4 flex items-baseline justify-between gap-4">
+          <Eyebrow size="md">Featured Projects</Eyebrow>
+          <Link
+            href="/projects"
+            className="font-mono text-[13px] text-accent hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            View all projects →
+          </Link>
+        </div>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {featuredProjects.map((project) => (
+            <Link
+              key={project.name}
+              href={`/projects#${projectAnchor(project)}`}
+              className="group flex flex-col rounded-[4px] border border-line p-6 transition-colors hover:border-accent/60 hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              <div className="mb-2 flex items-baseline justify-between gap-3 font-mono text-[12px]">
+                <span className="text-accent">{project.tagline}</span>
+                <span className="shrink-0 text-faint">{project.country}</span>
+              </div>
+              <h2 className="mb-3 font-display text-[22px] font-semibold text-fg">
+                {project.name}
+              </h2>
+              <p className="mb-5 line-clamp-3 text-[15px] leading-[1.6] text-body">
+                {project.description}
+              </p>
+              <span className="mt-auto font-mono text-[13px] text-muted group-hover:text-accent">
+                View case study →
+              </span>
+            </Link>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-16 rounded-[4px] border border-accent/40 bg-surface p-6 sm:p-8 lg:mt-[72px] lg:flex lg:items-center lg:justify-between lg:gap-12 lg:p-10">
+        <div className="max-w-[640px]">
+          <div className="mb-3 font-mono text-[13px] tracking-[0.08em] text-accent uppercase">
+            {teamPitch.eyebrow}
+          </div>
+          <h2 className="mb-4 font-display text-[26px] leading-[1.2] font-semibold sm:text-[30px]">
+            {teamPitch.heading}
+          </h2>
+          <p className="text-[17px] leading-[1.7] text-body">{teamPitch.body}</p>
+        </div>
+        <Link
+          href={teamPitch.ctaHref}
+          className="mt-8 inline-block shrink-0 rounded-[4px] bg-accent px-6 py-3 font-mono text-[15px] font-medium text-canvas hover:bg-accent/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent lg:mt-0"
+        >
+          {teamPitch.ctaLabel} →
+        </Link>
       </div>
     </section>
   );

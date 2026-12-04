@@ -55,3 +55,12 @@ export const countries = [
   "Japan",
   "Philippines",
 ] as const satisfies readonly string[];
+
+/** Home-page call to action for visitors looking for a team to build with. */
+export const teamPitch = {
+  eyebrow: "Looking for a team?",
+  heading: "From idea to production, end to end.",
+  body: "We manage your product end-to-end — architecture, development, infrastructure, deployment, and scaling — so that you can focus on growing your business.",
+  ctaLabel: "Let's talk",
+  ctaHref: "/contact",
+} as const;

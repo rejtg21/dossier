@@ -7,9 +7,21 @@ interface ProjectCardProps {
   project: Project;
 }
 
+/** Anchor id for a project, so other pages can link straight to its card. */
+export function projectAnchor(project: Pick<Project, "name">): string {
+  return project.name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
 export function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <article className="border-b border-line pb-12">
+    // scroll-mt clears the sticky nav when the page is opened at this anchor.
+    <article
+      id={projectAnchor(project)}
+      className="scroll-mt-24 border-b border-line pb-12"
+    >
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-4">
         <h2 className="font-display text-[26px] font-semibold">
           {project.name}
